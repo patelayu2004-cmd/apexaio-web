@@ -118,7 +118,7 @@ const LIVE_ROWS = [
 ];
 
 const ACCESS_HASH =
-  "b4774e19d4c8384c980899b9932c47b5ebdaedf5f69edddb330d9cecf6306ed4";
+  "949f8b17ceaff12fbe8095bf7a6f8fd2033b44d648c9b9b4c087866247faf013";
 const ACCESS_KEY = "apexaio_gate_v1";
 
 async function sha256Hex(text: string): Promise<string> {
