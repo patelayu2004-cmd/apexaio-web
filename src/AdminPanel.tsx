@@ -20,6 +20,7 @@ type LicenseRecord = {
   resetsUsed: number;
   quotaTotal?: number;
   quotaUsed?: number;
+  eventUsage?: Record<string, number>;
   maxEntries?: number;
 };
 
@@ -430,12 +431,13 @@ export function AdminPanel({ onBack }: { onBack: () => void }) {
                             : "pill-soon";
                     const qLabel =
                       l.quotaTotal && l.quotaTotal > 0
-                        ? `${l.quotaUsed ?? 0}/${l.quotaTotal} ATC`
-                        : `${l.quotaUsed ?? 0}/∞ ATC`;
+                        ? `${l.quotaTotal} / event`
+                        : "∞ / event";
+                    const evCount = l.eventUsage ? Object.keys(l.eventUsage).length : 0;
                     const eLabel =
                       l.maxEntries && l.maxEntries > 0
-                        ? `${l.maxEntries} max entries`
-                        : "∞ entries";
+                        ? `${l.maxEntries} max entries${evCount ? ` · ${evCount} ev` : ""}`
+                        : `∞ entries${evCount ? ` · ${evCount} ev` : ""}`;
                     return (
                       <tr key={l.key}>
                         <td className="mono strong">
@@ -661,7 +663,7 @@ export function AdminPanel({ onBack }: { onBack: () => void }) {
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                   <div>
-                    <div style={{ fontSize: 11.5, color: "var(--text-muted)", marginBottom: 4 }}>Ticket/ATC Limit (0 = ∞)</div>
+                    <div style={{ fontSize: 11.5, color: "var(--text-muted)", marginBottom: 4 }}>Ticket/ATC Limit per Event (0 = ∞)</div>
                     <input type="number" min={0} value={quotaTotal} onChange={(e) => setQuotaTotal(Number(e.target.value))} />
                   </div>
                   <div>
@@ -744,7 +746,7 @@ export function AdminPanel({ onBack }: { onBack: () => void }) {
             </div>
             <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-dim)" }}>
               <input type="checkbox" style={{ width: 16, height: 16 }} checked={resetUsed} onChange={(e) => setResetUsed(e.target.checked)} />
-              Reset used count back to 0 (currently {limitsTarget.quotaUsed ?? 0})
+              Reset all per-event usage counts to 0 (lifetime total: {limitsTarget.quotaUsed ?? 0})
             </label>
             <button
               type="button"
