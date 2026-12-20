@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AdminPanel } from "./AdminPanel";
 import apexLogo from "./assets/apexaio.png";
 
 type SiteModule = {
@@ -130,6 +131,9 @@ async function sha256Hex(text: string): Promise<string> {
 }
 
 export default function App() {
+  const [adminView, setAdminView] = useState<boolean>(
+    () => window.location.hash.toLowerCase() === "#admin",
+  );
   const [unlocked, setUnlocked] = useState<boolean>(
     () => sessionStorage.getItem(ACCESS_KEY) === ACCESS_HASH,
   );
@@ -141,6 +145,23 @@ export default function App() {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [contact, setContact] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const onHash = () => setAdminView(window.location.hash.toLowerCase() === "#admin");
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  if (adminView) {
+    return (
+      <AdminPanel
+        onBack={() => {
+          window.location.hash = "";
+          setAdminView(false);
+        }}
+      />
+    );
+  }
 
   async function handleUnlock(e: React.FormEvent) {
     e.preventDefault();
@@ -217,8 +238,8 @@ export default function App() {
           </nav>
 
           <div className="nav-actions">
-            <a href="#sites" className="btn btn-ghost">
-              Modules
+            <a href="#admin" className="btn btn-ghost">
+              Admin
             </a>
             <button
               type="button"
