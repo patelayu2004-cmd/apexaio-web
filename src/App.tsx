@@ -117,16 +117,86 @@ const LIVE_ROWS = [
   },
 ];
 
+const ACCESS_HASH =
+  "b4774e19d4c8384c980899b9932c47b5ebdaedf5f69edddb330d9cecf6306ed4";
+const ACCESS_KEY = "apexaio_gate_v1";
+
+async function sha256Hex(text: string): Promise<string> {
+  const buf = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hash))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
 export default function App() {
+  const [unlocked, setUnlocked] = useState<boolean>(
+    () => sessionStorage.getItem(ACCESS_KEY) === ACCESS_HASH,
+  );
+  const [passInput, setPassInput] = useState("");
+  const [passError, setPassError] = useState<string | null>(null);
+  const [checkingPass, setCheckingPass] = useState(false);
+
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [contact, setContact] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  async function handleUnlock(e: React.FormEvent) {
+    e.preventDefault();
+    if (!passInput.trim()) return;
+    setCheckingPass(true);
+    setPassError(null);
+    try {
+      const digest = await sha256Hex(passInput.trim());
+      if (digest === ACCESS_HASH) {
+        sessionStorage.setItem(ACCESS_KEY, ACCESS_HASH);
+        setUnlocked(true);
+      } else {
+        setPassError("Invalid access password.");
+      }
+    } catch {
+      setPassError("Could not verify password in this browser context.");
+    } finally {
+      setCheckingPass(false);
+    }
+  }
+
   function handleWaitlistSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!contact.trim()) return;
     setSubmitted(true);
+  }
+
+  if (!unlocked) {
+    return (
+      <div className="gate-wrap">
+        <form className="gate-card" onSubmit={(e) => void handleUnlock(e)}>
+          <img src={apexLogo} alt="Apex AIO" className="gate-logo" />
+          <div className="eyebrow" style={{ marginBottom: 0 }}>
+            apexaio.in · Private Preview
+          </div>
+          <h1>Enter Access Password</h1>
+          <p>This link is password protected. Enter the invite password to continue.</p>
+          <input
+            type="password"
+            placeholder="Access password"
+            value={passInput}
+            onChange={(e) => setPassInput(e.target.value)}
+            autoFocus
+            autoComplete="current-password"
+          />
+          {passError && <div className="gate-err">{passError}</div>}
+          <button
+            type="submit"
+            className="btn btn-primary btn-lg"
+            disabled={checkingPass}
+          >
+            {checkingPass ? "Validating…" : "Unlock apexaio.in →"}
+          </button>
+        </form>
+      </div>
+    );
   }
 
   return (
