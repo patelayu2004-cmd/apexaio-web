@@ -470,6 +470,15 @@ export function AdminPanel({ onBack }: { onBack: () => void }) {
                         <td className="mono" style={{ fontSize: 12 }}>
                           <div style={{ color: "var(--text)" }}>{qLabel}</div>
                           <div style={{ fontSize: 11, color: "var(--text-muted)" }}>{eLabel}</div>
+                          {l.eventUsage && Object.keys(l.eventUsage).length > 0 && (
+                            <div style={{ marginTop: 4, display: "flex", flexDirection: "column", gap: 2 }}>
+                              {Object.entries(l.eventUsage).map(([ev, cnt]) => (
+                                <div key={ev} style={{ fontSize: 10.5, color: "var(--apex-gold)" }} title={ev}>
+                                  {ev.length > 22 ? `${ev.slice(0, 22)}…` : ev}: {cnt}/{l.quotaTotal && l.quotaTotal > 0 ? l.quotaTotal : "∞"}
+                                </div>
+                              ))}
+                            </div>
+                          )}
                         </td>
                         <td className="mono" style={{ fontSize: 12 }}>
                           <div
@@ -737,13 +746,25 @@ export function AdminPanel({ onBack }: { onBack: () => void }) {
               </button>
             </div>
             <div>
-              <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 4 }}>Ticket / ATC Limit (0 = unlimited)</div>
+              <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 4 }}>
+                Ticket / ATC Limit per Event (0 = ∞, also caps max account logins)
+              </div>
               <input type="number" min={0} value={editQuota} onChange={(e) => setEditQuota(Number(e.target.value))} />
             </div>
             <div>
               <div style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 4 }}>Max Queue Entries (0 = unlimited)</div>
               <input type="number" min={0} value={editMaxEntries} onChange={(e) => setEditMaxEntries(Number(e.target.value))} />
             </div>
+            {limitsTarget.eventUsage && Object.keys(limitsTarget.eventUsage).length > 0 && (
+              <div style={{ fontSize: 11.5, fontFamily: "var(--mono)", background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 10, padding: "8px 10px", display: "flex", flexDirection: "column", gap: 3 }}>
+                <div style={{ color: "var(--text-muted)", marginBottom: 2 }}>Live per-event usage:</div>
+                {Object.entries(limitsTarget.eventUsage).map(([ev, cnt]) => (
+                  <div key={ev} style={{ color: "var(--apex-gold)" }}>
+                    {ev}: {cnt}/{limitsTarget.quotaTotal && limitsTarget.quotaTotal > 0 ? limitsTarget.quotaTotal : "∞"}
+                  </div>
+                ))}
+              </div>
+            )}
             <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-dim)" }}>
               <input type="checkbox" style={{ width: 16, height: 16 }} checked={resetUsed} onChange={(e) => setResetUsed(e.target.checked)} />
               Reset all per-event usage counts to 0 (lifetime total: {limitsTarget.quotaUsed ?? 0})
