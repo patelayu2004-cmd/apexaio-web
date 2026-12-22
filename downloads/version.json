@@ -2,12 +2,12 @@
   "version": "v1.0.6",
   "targets": {
     "disqueue_windows_amd64": {
-      "url": "https://apexaio.in/downloads/Disqueue.exe?v=v1.0.6",
+      "url": "https://github.com/patelayu2004-cmd/apexaio-web/releases/download/v1.0.6/Disqueue.exe",
       "sha256": "5b8a517592ccff949be06324ecc100b18d7338e5bc9f4d9df7c0f5725117dbb5",
       "size": 8621056
     },
     "disatc_windows_amd64": {
-      "url": "https://apexaio.in/downloads/Disatc.exe?v=v1.0.6",
+      "url": "https://github.com/patelayu2004-cmd/apexaio-web/releases/download/v1.0.6/Disatc.exe",
       "sha256": "6aaf767882f12aa0a5632eade0ca89faf813029d12269825b7c2223280f12e29",
       "size": 8621056
     }
