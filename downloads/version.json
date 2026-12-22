@@ -1,13 +1,13 @@
 {
-  "version": "v1.0.4",
+  "version": "v1.0.5",
   "targets": {
     "disqueue_windows_amd64": {
-      "url": "https://apexaio.in/downloads/Disqueue.exe?v=v1.0.4",
-      "sha256": "887ea79ff9dfc773216c27466b54ceafc48987d90b1e50ffa9fc1107107e2bcf"
+      "url": "https://apexaio.in/downloads/Disqueue.exe?v=v1.0.5",
+      "sha256": "f5b6c636e878dee8c137c465323c0d990f337cba830d3e8af0ce7fef1cfcf1ae"
     },
     "disatc_windows_amd64": {
-      "url": "https://apexaio.in/downloads/Disatc.exe?v=v1.0.4",
-      "sha256": "620bfd070c5a1e9982877482d510816ef4ebeddc8b00829527b269ba7a94cf37"
+      "url": "https://apexaio.in/downloads/Disatc.exe?v=v1.0.5",
+      "sha256": "4fba517337ed6c95f2fe45fafdd8587c65e4563efd7dc483cfd4b22bd2097d7a"
     }
   }
 }
