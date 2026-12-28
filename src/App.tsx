@@ -235,6 +235,7 @@ export default function App() {
             <a href="#features">Features</a>
             <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
+            <a href="/guide/">Guides</a>
           </nav>
 
           <div className="nav-actions">
@@ -574,6 +575,7 @@ export default function App() {
             <a href="#features">Features</a>
             <a href="#pricing">Pricing</a>
             <a href="#faq">FAQ</a>
+            <a href="/guide/">Guides</a>
           </div>
           <div>© {new Date().getFullYear()} Apex AIO. Not affiliated with listed brands.</div>
         </div>
