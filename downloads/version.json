@@ -1,15 +1,15 @@
 {
-  "version": "v2.0.0",
+  "version": "v2.0.1",
   "targets": {
     "disqueue_windows_amd64": {
-      "url": "https://license-server-production-a7b21078.up.railway.app/dl/disqueue?v=v2.0.0",
-      "sha256": "e6b82eab8b5896e69247171621696b09ba88e6b161540f5cacc04f80797efa2c",
-      "size": 8734208
+      "url": "https://api.apexaio.in/dl/disqueue?v=v2.0.1",
+      "sha256": "e0594c5091e21bd590924d1f54b4964150607b6d1479bf0600f63e68fb045807",
+      "size": 8759296
     },
     "disatc_windows_amd64": {
-      "url": "https://license-server-production-a7b21078.up.railway.app/dl/disatc?v=v2.0.0",
-      "sha256": "adea86aeaeddefccecb22b81e6acab1f2982dde14a04f1fe2e133ea7fad8e279",
-      "size": 8734208
+      "url": "https://api.apexaio.in/dl/disatc?v=v2.0.1",
+      "sha256": "f9f519059b0159e89881820e81b443e1a6429de612024901d5a41eaddefe9a22",
+      "size": 8759296
     }
   }
 }
