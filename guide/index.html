@@ -94,7 +94,7 @@ body.locked>header,body.locked>.wrap{display:none}
 @media(max-width:480px){#gate form{padding:30px 22px}}
 </style>
 <div id="gate"><form id="gform">
-<video id="glogo" src="logo-intro.mp4?v=2" aria-label="Apex AIO" autoplay muted playsinline preload="auto"></video>
+<video id="glogo" src="logo-intro.mp4?v=3" aria-label="Apex AIO" autoplay muted playsinline preload="auto"></video>
 <div class="ey">ApexAIO Guides · Members only</div>
 <h1>Enter your license key</h1>
 <p>Use your ApexAIO license key to open the guides.</p>
@@ -153,7 +153,7 @@ logoVid.muted=true;
 logoVid.onerror=stillLogo;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)stillLogo();
 else logoVid.play().catch(e=>{if(e.name==='NotAllowedError')stillLogo()});
-logoVid.onclick=()=>{if(!logoVid.getAttribute('src'))logoVid.src='logo-intro.mp4?v=2';logoVid.currentTime=0;logoVid.play().catch(()=>{})};
+logoVid.onclick=()=>{if(!logoVid.getAttribute('src'))logoVid.src='logo-intro.mp4?v=3';logoVid.currentTime=0;logoVid.play().catch(()=>{})};
 addEventListener('DOMContentLoaded',()=>{
   g('logout').onclick=()=>lock('');
   const msg=sessionStorage.getItem('apexGuideMsg');sessionStorage.removeItem('apexGuideMsg');
