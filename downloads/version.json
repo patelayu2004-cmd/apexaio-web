@@ -1,15 +1,15 @@
 {
-  "version": "v2.0.1",
+  "version": "v2.0.2",
   "targets": {
     "disqueue_windows_amd64": {
-      "url": "https://api.apexaio.in/dl/disqueue?v=v2.0.1",
-      "sha256": "e0594c5091e21bd590924d1f54b4964150607b6d1479bf0600f63e68fb045807",
-      "size": 8759296
+      "url": "https://api.apexaio.in/dl/disqueue?v=v2.0.2",
+      "sha256": "8205159430b911c7454e88cf72d17972b9c3da2437c483e6174c6f6ced6160a8",
+      "size": 8760832
     },
     "disatc_windows_amd64": {
-      "url": "https://api.apexaio.in/dl/disatc?v=v2.0.1",
-      "sha256": "f9f519059b0159e89881820e81b443e1a6429de612024901d5a41eaddefe9a22",
-      "size": 8759296
+      "url": "https://api.apexaio.in/dl/disatc?v=v2.0.2",
+      "sha256": "c1b51e669d9dda5c2697fa502571e4f24119f23805bccdc5f8bb8357e3069502",
+      "size": 8760832
     }
   }
 }
