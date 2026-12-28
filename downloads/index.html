@@ -16,8 +16,8 @@ h1{font-size:24px;margin:0;font-weight:800;line-height:1.25}
 p{margin:0;font-size:14px;color:#a3a3b5}
 form,#files{width:100%;display:flex;flex-direction:column;gap:14px}
 [hidden]{display:none!important}
-input{width:100%;height:44px;padding:0 14px;border-radius:11px;background:#0f0f15;border:1px solid #ffffff26;color:#f5f5f8;font:inherit;font-size:14px;outline:none}
-input:focus{border-color:#ff6b1a}
+input,select{width:100%;height:44px;padding:0 14px;border-radius:11px;background:#0f0f15;border:1px solid #ffffff26;color:#f5f5f8;font:inherit;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#ff6b1a}
 #err{width:100%;font-size:13px;color:#f87171;background:#ef44441a;border:1px solid #ef444447;border-radius:9px;padding:8px 12px}
 #err:empty{display:none}
 .btn{width:100%;height:46px;display:grid;place-items:center;border:0;border-radius:11px;background:linear-gradient(135deg,#e03410,#ff6b1a);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
@@ -39,6 +39,7 @@ input:focus{border-color:#ff6b1a}
 <button class="btn" id="btn" type="submit">Unlock downloads →</button>
 </form>
 <div id="files" hidden>
+<select id="ver" aria-label="Version"></select>
 <a class="btn" id="macos" rel="noreferrer">Download for macOS</a>
 <a class="btn alt" id="windows" rel="noreferrer">Download for Windows</a>
 <button class="link" id="out" type="button">Use a different key</button>
@@ -47,32 +48,45 @@ input:focus{border-color:#ff6b1a}
 <script>
 const API='https://api.apexaio.in';
 const g=id=>document.getElementById(id);
-const want=(new URLSearchParams(location.search).get('os')||'').toLowerCase();
+const q=new URLSearchParams(location.search);
+const want=(q.get('os')||'').toLowerCase();
 const os=want==='windows'||want==='macos'?want:(/Windows/i.test(navigator.userAgent)?'windows':'macos');
+const asked=(q.get('v')||'').trim();
+const verOK=!asked||/^v\d+\.\d+\.\d+$/.test(asked);
 const other=os==='macos'?'windows':'macos';
-g('files').prepend(g(os));g(os).classList.remove('alt');g(other).classList.add('alt');
-let timer;
+g('ver').after(g(os));g(os).classList.remove('alt');g(other).classList.add('alt');
+const intro=asked?'Use your ApexAIO license key to download '+asked+'.':'Use your ApexAIO license key to download the latest build.';
+g('sub').textContent=intro;
+let timer,token='';
 function reset(msg){
-  clearTimeout(timer);
+  clearTimeout(timer);token='';
   for(const id of ['macos','windows'])g(id).removeAttribute('href');
   g('files').hidden=true;g('form').hidden=false;
   g('title').textContent='Enter your license key';
-  g('sub').textContent='Use your ApexAIO license key to download the latest build.';
+  g('sub').textContent=intro;
   g('err').textContent=msg||'';g('key').focus();
 }
+function pick(v){
+  for(const id of ['macos','windows'])g(id).href=API+'/api/download/file/'+id+'?v='+encodeURIComponent(v)+'&t='+encodeURIComponent(token);
+  g('title').textContent='ApexAIO District '+v;
+}
+g('ver').onchange=()=>pick(g('ver').value);
 g('out').onclick=()=>reset('');
 g('form').onsubmit=async e=>{
   e.preventDefault();
+  if(!verOK){g('err').textContent='This download link has an invalid version.';return}
   const key=g('key').value.trim();
   if(!key){g('err').textContent='Enter your license key.';return}
   g('err').textContent='';g('btn').disabled=true;g('btn').textContent='Validating…';
   try{
-    const r=await fetch(API+'/api/download/login',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
+    const r=await fetch(API+'/api/download/login',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,version:asked})});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.token){g('err').textContent=d.error||'Something went wrong. Please try again.';return}
-    g('key').value='';
-    for(const id of ['macos','windows'])g(id).href=API+'/api/download/file/'+id+'?v='+encodeURIComponent(d.version)+'&t='+encodeURIComponent(d.token);
-    g('title').textContent='ApexAIO District '+d.version;
+    g('key').value='';token=d.token;
+    const list=d.versions||[d.version];
+    g('ver').replaceChildren(...list.map((v,i)=>new Option(i===0?v+' (latest)':v,v)));
+    g('ver').value=d.version;g('ver').hidden=list.length<2;
+    pick(d.version);
     g('sub').textContent=(d.holder?'Welcome, '+d.holder+'. ':'')+'Choose your download.';
     g('form').hidden=true;g('files').hidden=false;
     timer=setTimeout(()=>reset('Your download session expired. Enter your license key again.'),9*60*1000);
