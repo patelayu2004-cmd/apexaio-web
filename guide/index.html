@@ -78,8 +78,8 @@ aside a:hover{color:var(--acc)}
 <style>
 #gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0%,#e0341033,transparent 55%),#07070a;color:#f5f5f8}
 #gate[hidden]{display:none}
-#gate form{width:100%;max-width:410px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;background:#13131b;border:1px solid #ffffff26;border-radius:20px;padding:34px 28px}
-#gate img{width:56px;height:56px;border-radius:14px}
+#gate form{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;background:#13131b;border:1px solid #ffffff26;border-radius:22px;padding:40px 34px}
+#gate video{width:96px;height:96px;border-radius:20px;background:#000;object-fit:cover;cursor:pointer}
 #gate .ey{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff8c42;font-weight:600}
 #gate h1{font-size:24px;margin:0;font-weight:800}
 #gate p{margin:0;font-size:14px;color:#a3a3b5;line-height:1.5}
@@ -91,9 +91,10 @@ aside a:hover{color:var(--acc)}
 #gate button:disabled{opacity:.6;cursor:wait}
 body.locked>header,body.locked>.wrap{display:none}
 #logout{margin-left:0}
+@media(max-width:480px){#gate form{padding:30px 22px}}
 </style>
 <div id="gate"><form id="gform">
-<img src="logo.png" alt="Apex AIO">
+<video id="glogo" src="logo-intro.mp4" aria-label="Apex AIO" autoplay muted playsinline preload="auto"></video>
 <div class="ey">ApexAIO Guides · Members only</div>
 <h1>Enter your license key</h1>
 <p>Use your ApexAIO license key to open the guides.</p>
@@ -146,6 +147,13 @@ g('gform').onsubmit=async e=>{
     g('gerr').textContent=err.status?err.message:'Could not reach the license server. Check your connection and try again.';
   }finally{g('gbtn').disabled=false;g('gbtn').textContent='Unlock guides →'}
 };
+const logoVid=g('glogo');
+const stillLogo=()=>{logoVid.pause();logoVid.removeAttribute('autoplay');logoVid.removeAttribute('src');logoVid.poster='logo.png';logoVid.load()};
+logoVid.muted=true;
+logoVid.onerror=stillLogo;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)stillLogo();
+else logoVid.play().catch(e=>{if(e.name==='NotAllowedError')stillLogo()});
+logoVid.onclick=()=>{if(!logoVid.getAttribute('src'))logoVid.src='logo-intro.mp4';logoVid.currentTime=0;logoVid.play().catch(()=>{})};
 addEventListener('DOMContentLoaded',()=>{
   g('logout').onclick=()=>lock('');
   const msg=sessionStorage.getItem('apexGuideMsg');sessionStorage.removeItem('apexGuideMsg');
