@@ -41,15 +41,17 @@ input:focus{border-color:#ff6b1a}
 <a class="btn" id="dl" rel="noreferrer" hidden></a>
 </main>
 <script>
-const m=location.pathname.match(/^\/downloads\/ApexAIO-District-(v\d+\.\d+\.\d+)-(macOS|Windows)\.zip$/);
+const ext=location.pathname.match(/^\/downloads\/ApexAIO-District-Seats-(v\d+\.\d+\.\d+)\.zip$/);
+const m=ext||location.pathname.match(/^\/downloads\/ApexAIO-District-(v\d+\.\d+\.\d+)-(macOS|Windows)\.zip$/);
 if(m){
   const API='https://api.apexaio.in';
   const g=id=>document.getElementById(id);
-  const ver=m[1],label=m[2],os=label.toLowerCase();
+  const ver=m[1],label=ext?'Chrome':m[2],os=ext?'extension':label.toLowerCase();
+  const product=ext?'ApexAIO District Seats':'ApexAIO District';
   let timer;
-  document.title='Download · ApexAIO District '+ver;
+  document.title='Download · '+product+' '+ver;
   g('nf').remove();g('card').hidden=false;
-  g('title').textContent='ApexAIO District '+ver+' for '+label;
+  g('title').textContent=product+' '+ver+' for '+label;
   g('dl').textContent='Download for '+label;
   g('key').focus();
   g('form').onsubmit=async e=>{
@@ -63,7 +65,7 @@ if(m){
       if(!r.ok||!d.token){g('err').textContent=d.error||'Something went wrong. Please try again.';return}
       g('key').value='';
       g('dl').href=API+'/api/download/file/'+os+'?v='+encodeURIComponent(ver)+'&t='+encodeURIComponent(d.token);
-      g('sub').textContent='Welcome '+(d.holder||'Member');
+      g('sub').textContent='Welcome '+(d.holder||'Member')+(ext?'. After downloading: unzip it, open chrome://extensions, turn on Developer mode, click Load unpacked and choose the folder.':'');
       g('form').hidden=true;g('dl').hidden=false;
       timer=setTimeout(()=>{
         g('dl').removeAttribute('href');g('dl').hidden=true;g('form').hidden=false;
